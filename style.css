@@ -1,0 +1,252 @@
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: #7bd3ff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; 
+    padding: 24px;
+    overflow-x: hidden;
+    transition: background 0.5s ease;
+}
+
+body.warm-theme { background: linear-gradient(to bottom, #fef3c7, #fde68a, #fcd34d); }
+body.cool-theme { background: linear-gradient(to bottom, #eff6ff, #dbeafe, #bfdbfe); }
+body.cloudy-theme { background: linear-gradient(to bottom, #f3f4f6, #e5e7eb, #d1d5db); }
+
+.app-title {
+    color: #374151;
+    font-size: 2.2rem;
+    margin-bottom: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-align: center;
+}
+
+.main-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 1400px;
+    height: 78vh;
+    gap: 24px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    display: flex;
+    flex-direction: column;
+}
+
+
+.left {
+    flex: 1.19;
+    gap: 24px;
+    height: 100%; 
+}
+
+
+.right {
+    flex: 2.4;
+    display: flex;
+    flex-direction: row; 
+    gap: 24px;
+    height: 100%;
+}
+
+.info {
+    flex: 1.3;
+    height: 100%;
+}
+
+
+.map {
+    flex: 0.9;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    color: #374151;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.placeholder-text {
+    color: #6b7280;
+    text-align: center;
+    margin: auto;
+    font-style: italic;
+}
+
+.search-bar {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+#city-input {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 14px;
+    border: 1px solid #ffffff;
+    background: #ffffff;
+    color: #1f2937;
+    font-size: 0.95rem;
+    font-weight: 500;
+    outline: none;
+}
+
+#search-btn {
+    padding: 14px 24px;
+    border-radius: 14px;
+    border: none;
+    background: #ff4a5a;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#search-btn:hover { background: #e13d4c; }
+
+
+.history-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.history-title {
+    color: #374151;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+#clear-history-btn {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: none;
+    background: #ff5252;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    overflow-y: auto;
+    padding: 5px;
+    width: 100%;
+    justify-content: flex-start;
+    align-content: flex-start;
+}
+
+#history-list div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#history-list div button:first-child {
+    padding: 8px 18px;
+    background: #f5b026;
+    color: #1f2937;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+#history-list div button:last-child {
+    width: 26px;
+    height: 26px;
+    background: #ff6b6b;
+    color: #ffffff;
+    border: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.weather-display-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.weather-field-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 14px 20px;
+    border-radius: 14px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+}
+
+.weather-label {
+    color: #4b5563;
+    font-weight: 600;
+}
+
+.weather-value {
+    color: #1f2937;
+    font-weight: 700;
+}
+
+#save-city {
+    margin-top: 14px;
+    padding: 12px 28px;
+    border-radius: 12px;
+    border: none;
+    background: #3b82f6;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.map-outer-frame {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    border: none;
+    background: transparent;
+}
+
+.map-outer-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
